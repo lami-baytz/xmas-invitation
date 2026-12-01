@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Pinyon+Script&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--g:#12382a;--g2:#0b241a;--r:#7a1427;--gold:#d8b868;--iv:#fbf5e6;--tx:#2b2418}
+*{box-sizing:border-box}body{margin:0;font-family:'Nunito Sans',sans-serif;background:radial-gradient(ellipse at top,var(--g),var(--g2));color:var(--iv);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;margin:.3em 0}.script{font-family:'Pinyon Script',cursive;color:var(--gold)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:20px}
+.lights{height:14px;background:radial-gradient(circle,var(--gold) 3px,transparent 4px) 0 0/28px 14px;animation:tw 2s infinite alternate;margin-bottom:8px}
+@keyframes tw{to{opacity:.35}}
+.card{background:var(--iv);color:var(--tx);border:2px solid var(--gold);border-radius:6px;padding:28px 22px;box-shadow:0 18px 50px #0008;text-align:center}
+.card h1{font-size:2.4rem;color:var(--r)}.card .script{font-size:2rem;color:var(--r)}
+.hint{text-align:center;color:var(--gold)}
+.row{margin:14px 0}.row b{display:block;color:var(--r);font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+#cd{display:flex;gap:10px;justify-content:center;margin:16px 0}#cd div{background:var(--g);color:var(--iv);border-radius:4px;padding:8px 10px;min-width:58px}#cd span{display:block;font-size:1.5rem;font-family:'Cormorant Garamond',serif}
+button,.btn{font:600 1rem 'Nunito Sans';padding:14px 18px;border-radius:4px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+.yes{background:var(--g);color:var(--iv);width:100%;margin:6px 0}.no{background:transparent;border:2px solid var(--r);color:var(--r);width:100%;margin:6px 0}.gold{background:var(--gold);color:var(--tx)}
+.sm{padding:8px 12px;font-size:.85rem}
+input,textarea,select{width:100%;padding:11px;border:1px solid #b9a97a;border-radius:4px;font:inherit;margin:4px 0 10px;background:#fff}
+.hide{display:none!important}.msg{padding:10px;border-radius:4px;margin:10px 0}.ok{background:#dff0e3;color:#12382a}.err{background:#f8dcdc;color:#7a1427}
+.links a{margin:4px}.stat{font-size:.9rem;color:#6b5d3a}
+/* admin */
+.adm{background:var(--iv);color:var(--tx);border-radius:6px;padding:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.cards div{background:var(--g);color:var(--iv);padding:12px;border-radius:4px;text-align:center}.cards b{display:block;font-size:1.7rem;font-family:'Cormorant Garamond',serif;color:var(--gold)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:8px;border-bottom:1px solid #d8cfae;text-align:left;vertical-align:top}
+.tag{padding:2px 8px;border-radius:10px;font-size:.78rem}.confirmed{background:#cfe8d5}.declined{background:#f1cccc}.pending{background:#eee3b8}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar input,.bar select{flex:1;min-width:120px;margin:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--tx);padding:12px 18px;border-radius:4px;z-index:9;max-width:90vw}
+
+
+body{background:radial-gradient(ellipse at 50% 0,#1d5a43 0,var(--g) 38%,#071a12 100%) fixed}
+.garland{height:46px;margin:0 -20px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='46'%3E%3Cpath d='M0 6Q45 40 90 6' fill='none' stroke='%232e7d4f' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M0 6Q45 40 90 6' fill='none' stroke='%23d8b868' stroke-width='1.5' stroke-dasharray='2 7'/%3E%3Ccircle cx='45' cy='28' r='6' fill='%23b0172f'/%3E%3Ccircle cx='43' cy='26' r='1.7' fill='%23fff8'/%3E%3Ccircle cx='15' cy='19' r='3.2' fill='%23d8b868'/%3E%3Ccircle cx='75' cy='19' r='3.2' fill='%23d8b868'/%3E%3C/svg%3E") repeat-x 0 0/90px 46px}
+.bulb{animation:tw 1.4s infinite alternate}.bulb:nth-child(2n){animation-delay:.45s}.bulb:nth-child(3n){animation-delay:.9s}
+.tree{display:block;margin:0 auto;filter:drop-shadow(0 0 14px #d8b86866)}
+.scene{text-align:center;transition:opacity .6s,transform .6s}.scene.gone{opacity:0;transform:scale(.9)}
+.scene h2{font-size:1.5rem;margin:4px 0}.scene .script{font-size:2.3rem}
+.mail{position:relative;width:min(80vw,300px);height:190px;margin:26px auto 10px;cursor:pointer;perspective:900px;filter:drop-shadow(0 16px 24px #000a)}
+.mail div{position:absolute}.mail .back{inset:0;background:#5e0d1e;border-radius:4px}
+.mail .letter{left:7%;right:7%;top:8%;height:82%;background:var(--iv);border:2px solid var(--gold);border-radius:3px;z-index:1;transition:transform .8s .55s;color:var(--r);font:italic 500 1.25rem 'Cormorant Garamond',serif;display:grid;place-items:center}
+.mail .pocket{inset:0;background:linear-gradient(160deg,#a01a35,#7a1427);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2;border-radius:4px}
+.mail .flap{left:0;right:0;top:0;height:56%;background:linear-gradient(#b21f3b,#8c1730);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.mail .seal{left:50%;top:56%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2dc9a,#c19a3e);display:grid;place-items:center;font-size:1.5rem;z-index:4;box-shadow:0 3px 8px #0009;transition:opacity .3s}
+.mail.open .flap{transform:rotateX(180deg);z-index:0}.mail.open .seal{opacity:0}.mail.open .letter{transform:translateY(-70px)}
+.mail:hover:not(.open){animation:nudge .9s infinite alternate}@keyframes nudge{to{transform:translateY(-6px)}}
+.hint{text-align:center;color:var(--gold);letter-spacing:.04em}
+.card{position:relative;background:linear-gradient(#fffaf0,#f6ecd3);border:0;border-radius:4px;padding:34px 24px 28px;box-shadow:0 0 0 3px var(--gold),0 0 0 7px #fbf5e6,0 0 0 9px var(--gold),0 24px 60px #000b}
+.card:before{content:'';position:absolute;inset:10px;border:1px solid #d8b86877;pointer-events:none}
+.card.show>*{animation:up .8s both;animation-delay:calc(var(--i,0)*.09s)}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.dear{font:2rem/1.1 'Pinyon Script',cursive;color:var(--r)}
+.card h1{font:400 3.6rem/1 'Pinyon Script',cursive;color:var(--r);margin:.1em 0 .15em;text-shadow:1px 1px 0 #d8b868}
+.card h2{font:italic 500 1.7rem 'Cormorant Garamond',serif;color:var(--g)}
+.host{letter-spacing:.03em;color:#6b5d3a}.host b{color:var(--r)}
+.orn{color:var(--gold);letter-spacing:.6em;margin:6px 0}
+#cd{display:flex;gap:10px;justify-content:center;margin:18px 0}#cd div{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1f5b44,var(--g2));color:var(--iv);border:2px solid var(--gold);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;box-shadow:0 4px 10px #0005}
+#cd span{font-size:1.5rem;line-height:1}
+.row{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;text-align:left;margin:16px 6px}
+.row i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:1.2rem;box-shadow:inset 0 0 0 2px var(--gold)}
+.row b{font-size:1.2rem}
+.yes{background:linear-gradient(#1d5a43,var(--g));color:var(--iv);box-shadow:0 0 0 2px var(--gold) inset}
+.gold{background:linear-gradient(#ecd596,#c8a24c)}
+button:active,.btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.bulb,.mail:hover:not(.open){animation:none}.card.show>*{animation:none}}
+</style></head><body>
+<canvas id="snow"></canvas><div class="wrap"><div class="garland"></div><div id="app"></div></div>
+<audio id="aud" loop></audio><button id="mute" class="gold sm hide" style="position:fixed;right:12px;top:12px;z-index:5">🔇</button>
+<script>
+// ===== CONFIG =====
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co", SUPABASE_ANON_KEY="YOUR-ANON-KEY";
+const MUSIC_URL="music.m4a"; // file sits next to index.html
+const MUSIC_VOLUME=0.12; // 12% — raise/lower to taste (0 to 1)
+// ==================
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3000)}
+// snow
+(()=>{const c=$('#snow'),x=c.getContext('2d');let f=[];const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<70;i++)f.push({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*3,s:.4+Math.random()*1.1});const sp=[...Array(28)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,p:Math.random()*6}));
+(function d(){x.clearRect(0,0,c.width,c.height);sp.forEach(q=>{q.p+=.04;x.fillStyle='rgba(232,201,106,'+(.25+.6*Math.abs(Math.sin(q.p)))+')';x.fillRect(q.x-1,q.y-4,2,8);x.fillRect(q.x-4,q.y-1,8,2)});x.fillStyle='#fffc';f.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.y/40)*.4;if(p.y>c.height){p.y=-5;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(d)})()})();
+let ctx;function playMusic(){const a=$('#aud');try{if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();const g=ctx.createGain();g.gain.value=MUSIC_VOLUME;ctx.createMediaElementSource(a).connect(g).connect(ctx.destination)}ctx.resume()}catch(e){a.volume=MUSIC_VOLUME}return a.play().then(()=>$('#mute').textContent='🔊').catch(()=>{})}
+if(MUSIC_URL){const a=$('#aud'),m=$('#mute');a.src=MUSIC_URL;m.classList.remove('hide');m.textContent='🔇';m.onclick=()=>{if(a.paused)playMusic();else{a.pause();m.textContent='🔇'}}}
+const TREE=w=>`<svg class="tree" width="${w}" viewBox="0 0 120 150" aria-hidden="true"><polygon points="60,6 66,22 83,22 69,32 75,48 60,38 45,48 51,32 37,22 54,22" fill="#e8c96a"/><rect x="53" y="128" width="14" height="18" fill="#6b3f1d"/><polygon points="60,20 92,62 28,62" fill="#1f6b46"/><polygon points="60,44 102,92 18,92" fill="#25804f"/><polygon points="60,70 112,130 8,130" fill="#2d9a5d"/><path d="M34 56 Q60 70 86 56 M24 86 Q60 104 96 86 M16 120 Q60 142 104 120" stroke="#e8c96a" stroke-width="2" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/><g><circle class="bulb" cx="48" cy="50" r="3.2" fill="#ff5a6e"/><circle class="bulb" cx="72" cy="56" r="3.2" fill="#ffe27a"/><circle class="bulb" cx="40" cy="80" r="3.2" fill="#ffe27a"/><circle class="bulb" cx="66" cy="84" r="3.2" fill="#ff5a6e"/><circle class="bulb" cx="86" cy="86" r="3.2" fill="#7fd6ff"/><circle class="bulb" cx="30" cy="114" r="3.2" fill="#ff5a6e"/><circle class="bulb" cx="58" cy="112" r="3.2" fill="#7fd6ff"/><circle class="bulb" cx="84" cy="118" r="3.2" fill="#ffe27a"/><circle class="bulb" cx="98" cy="124" r="3.2" fill="#ff5a6e"/></g><circle cx="52" cy="70" r="4" fill="#b0172f"/><circle cx="78" cy="106" r="4.5" fill="#b0172f"/><circle cx="40" cy="104" r="4" fill="#e8c96a"/><circle cx="64" cy="124" r="4" fill="#e8c96a"/></svg>`;
+const fmt=d=>new Date(d).toLocaleString([], {dateStyle:'full',timeStyle:'short'});
+// ===== Router =====
+const token=new URLSearchParams(location.search).get('t');
+if(location.hash==='#admin')admin();else if(token)guest();else app.innerHTML='<div class="card"><h1>Christmas Party</h1><p>Please open your personal invitation link.</p></div>';
+
+// ===== Guest invitation =====
+async function guest(){
+ app.innerHTML='<p class="hint">Loading your invitation…</p>';
+ const [{data:gd,error:ge},{data:ev}]=await Promise.all([sb.rpc('get_invite',{t:token}),sb.from('event').select('*').eq('id',1).single()]);
+ if(ge||!gd||!gd.length||!ev){app.innerHTML='<div class="card"><h2>Invitation not found</h2><p>This link is invalid. Please ask your host for a new one.</p></div>';return}
+ const g=gd[0];
+ app.innerHTML=`<div class="scene" id="scene">${TREE(120)}<div class="script">Merry Christmas</div><h2>An invitation for ${esc(g.name)}</h2>
+ <div class="mail" id="env" role="button" tabindex="0" aria-label="Open invitation"><div class="back"></div><div class="letter">You're Invited</div><div class="pocket"></div><div class="flap"></div><div class="seal">🎄</div></div><p class="hint" id="h">Tap the envelope to open</p></div>
+ <div class="card hide" id="inv">${TREE(70)}<div class="dear">Dear ${esc(g.name)},</div><h1>You're Invited!</h1><h2>${esc(ev.title)}</h2><p class="host">Hosted with love by <b>${esc(ev.host_name)}</b></p><div class="orn">✦ ✦ ✦</div>
+ <div id="cd"></div><p><em>${esc(ev.message)}</em></p>
+ <div class="row"><i>📅</i><div><b>When</b>${esc(fmt(ev.event_at))}</div></div><div class="row"><i>📍</i><div><b>Where</b>${esc(ev.venue)}<br>${esc(ev.address)}<br><a href="${esc(ev.maps_url)}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+ <div class="row"><i>👗</i><div><b>Dress code</b>${esc(ev.dress_code)}</div></div><div class="row"><i>🎁</i><div><b>Good to know</b>${esc(ev.instructions)}</div></div>
+ <hr style="border-color:var(--gold)"><div id="rsvp"></div><hr style="border-color:var(--gold)">
+ <div class="links"><a class="btn gold sm" target="_blank" rel="noopener" href="${cal(ev)}">Add to Google Calendar</a></div><p class="stat" style="margin-top:14px">This invitation is personal and private to you. Please don’t share your link.</p></div>`;
+ const open=()=>{const e=$('#env');if(e.classList.contains('open'))return;e.classList.add('open');$('#h').remove();playMusic();
+  setTimeout(()=>$('#scene').classList.add('gone'),1500);
+  setTimeout(()=>{$('#scene').remove();const c=$('#inv');c.classList.remove('hide');[...c.children].forEach((k,n)=>k.style.setProperty('--i',n));c.classList.add('show');scrollTo(0,0)},2100)};
+ $('#env').onclick=open;$('#env').onkeydown=e=>{if(e.key==='Enter')open()};
+ const t=new Date(ev.event_at);const tick=()=>{let s=Math.max(0,Math.floor((t-Date.now())/1000));const u=[['days',86400],['hrs',3600],['min',60],['sec',1]];$('#cd').innerHTML=u.map(([n,v])=>{const k=Math.floor(s/v);s-=k*v;return`<div><span>${k}</span>${n}</div>`}).join('')};tick();setInterval(tick,1000);
+ renderRsvp(g,ev);
+}
+function cal(ev){const t=new Date(ev.event_at),e=new Date(+t+3*36e5),f=d=>d.toISOString().replace(/[-:]|\.\d+/g,'');
+ return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.title)+'&dates='+f(t)+'/'+f(e)+'&location='+encodeURIComponent(ev.venue+', '+ev.address)+'&details='+encodeURIComponent(ev.message)}
+function renderRsvp(g,ev,edit){
+ const r=$('#rsvp');
+ if(g.status!=='pending'&&!edit){const c=g.status==='confirmed';
+  r.innerHTML=`<h3>${c?'🎄 See you there!':'Thank you for letting us know'}</h3><p class="stat">Your response: <b>${g.status.toUpperCase()}</b>${c?' · '+g.attendees+' attending':''}<br>Recorded ${esc(fmt(g.responded_at))}</p><button class="no sm" id="ch">Change my response</button>`;
+  $('#ch').onclick=()=>renderRsvp(g,ev,true);return}
+ r.innerHTML=`<h3>Will you join us?</h3><div id="form" class="hide"><label id="nl">Number of attendees${ev.allow_guests?` (max ${ev.max_guests})`:''}<input type="number" id="n" min="1" max="${ev.allow_guests?ev.max_guests:1}" value="${g.attendees||1}" ${ev.allow_guests?'':'disabled'}></label>
+ <label>Message to host (optional)<textarea id="m" maxlength="500" rows="3">${esc(g.message||'')}</textarea></label><button class="yes" id="go">Send my response</button></div>
+ <button class="yes" id="y">🎄 YES! I'LL BE THERE</button><button class="no" id="d">❌ SORRY, I CAN'T MAKE IT</button><div id="out"></div>`;
+ let st=null;const pick=s=>{st=s;$('#form').classList.remove('hide');$('#nl').classList.toggle('hide',s==='declined');$('#m').placeholder=s==='declined'?'Reason or message (optional)':'Looking forward to it!'};
+ $('#y').onclick=()=>pick('confirmed');$('#d').onclick=()=>pick('declined');
+ $('#go').onclick=async()=>{const n=parseInt($('#n').value,10);
+  if(st==='confirmed'&&(!(n>=1)||n>(ev.allow_guests?ev.max_guests:1))){$('#out').innerHTML='<div class="msg err">Enter a valid number of attendees.</div>';return}
+  const b=$('#go');b.disabled=true;b.textContent='Sending…';
+  const {data,error}=await sb.rpc('submit_rsvp',{t:token,s:st,n:st==='confirmed'?n:0,m:$('#m').value.trim()});
+  if(error||!data){b.disabled=false;b.textContent='Send my response';$('#out').innerHTML='<div class="msg err">Could not save your response. Please try again.</div>';return}
+  fetch(SUPABASE_URL+'/functions/v1/notify',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({token})}).catch(()=>{});
+  const {data:fresh}=await sb.rpc('get_invite',{t:token});renderRsvp(fresh[0],ev);
+  $('#rsvp').insertAdjacentHTML('afterbegin',`<div class="msg ok">${st==='confirmed'?'🎄 Wonderful — you’re confirmed!':'Thank you — we’ll miss you.'}</div>`)}}
+
+// ===== Admin =====
+async function admin(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session)return login();
+ const {data:a}=await sb.from('admins').select('user_id').maybeSingle();
+ if(!a){app.innerHTML='<div class="adm"><p>This account is not an administrator.</p><button class="gold" id="lo">Sign out</button></div>';$('#lo').onclick=async()=>{await sb.auth.signOut();login()};return}
+ app.innerHTML=`<div class="adm"><div class="bar" style="justify-content:space-between"><h2>Host dashboard</h2><span><button class="gold sm" id="nb">🔔 <span id="nc">0</span></button> <button class="gold sm" id="lo">Sign out</button></span></div>
+ <div class="cards" id="cards"></div><div class="bar"><input id="nn" placeholder="New guest name, e.g. Juan and Family"><button class="yes sm" style="width:auto" id="add">Add guest</button></div><br>
+ <div class="bar"><input id="q" placeholder="Search by name"><select id="f"><option value="">All</option><option value="confirmed">Confirmed</option><option value="declined">Declined</option><option value="pending">No response</option></select><button class="gold sm" id="csv">Export CSV</button></div>
+ <div class="tw"><table><thead><tr><th>Guest</th><th>Status</th><th>#</th><th>Message</th><th>Responded</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+ <details style="margin-top:14px"><summary><b>Edit event details</b></summary><div id="ev"></div></details>
+ <h3>Notifications</h3><div id="nl2"></div></div>`;
+ $('#lo').onclick=async()=>{await sb.auth.signOut();login()};
+ let G=[];
+ const load=async()=>{const {data,error}=await sb.from('guests').select('*').order('created_at');if(error)return toast(error.message);G=data;draw()};
+ const url=g=>location.origin+location.pathname+'?t='+g.token;
+ const draw=()=>{const q=$('#q').value.toLowerCase(),f=$('#f').value,c=G.filter(g=>g.status==='confirmed');
+  $('#cards').innerHTML=[['Total invited',G.length],['Confirmed',c.length],['Declined',G.filter(g=>g.status==='declined').length],['No response',G.filter(g=>g.status==='pending').length],['Expected attendees',c.reduce((s,g)=>s+g.attendees,0)]].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('');
+  const rows=G.filter(g=>g.name.toLowerCase().includes(q)&&(!f||g.status===f));
+  $('#tb').innerHTML=rows.length?rows.map(g=>`<tr><td>${esc(g.name)}</td><td><span class="tag ${g.status}">${g.status==='pending'?'no response':g.status}</span></td><td>${g.status==='confirmed'?g.attendees:''}</td><td>${esc(g.message)}</td><td>${g.responded_at?esc(new Date(g.responded_at).toLocaleString()):''}</td>
+  <td style="white-space:nowrap"><button class="gold sm" data-a="copy" data-id="${g.id}">Copy link</button> <button class="gold sm" data-a="edit" data-id="${g.id}">Edit</button> <button class="no sm" style="width:auto" data-a="del" data-id="${g.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6">No guests yet — add your first guest above.</td></tr>'};
+ $('#tb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const g=G.find(x=>x.id===b.dataset.id);
+  if(b.dataset.a==='copy'){await navigator.clipboard.writeText(url(g));toast('Link copied for '+g.name)}
+  if(b.dataset.a==='edit'){const n=prompt('Guest name',g.name);if(n&&n.trim()){const {error}=await sb.from('guests').update({name:n.trim()}).eq('id',g.id);error?toast(error.message):load()}}
+  if(b.dataset.a==='del'&&confirm('Delete invitation for '+g.name+'? Their link will stop working.')){const {error}=await sb.from('guests').delete().eq('id',g.id);error?toast(error.message):load()}};
+ $('#add').onclick=async()=>{const n=$('#nn').value.trim();if(!n)return toast('Enter a guest name');const {data,error}=await sb.from('guests').insert({name:n}).select().single();if(error)return toast(error.message);$('#nn').value='';await navigator.clipboard.writeText(url(data)).catch(()=>{});toast('Added. Link copied.');load()};
+ $('#q').oninput=draw;$('#f').onchange=draw;
+ $('#csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const l=[['Name','Status','Attendees','Message','Responded','Link'].join(',')].concat(G.map(g=>[g.name,g.status,g.attendees,g.message,g.responded_at,url(g)].map(q).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='rsvp-report.csv';a.click()};
+ const {data:ev}=await sb.from('event').select('*').eq('id',1).single();
+ const fld=[['title','Title'],['host_name','Host'],['event_at','Date & time (ISO, e.g. 2026-12-20T18:00:00+08:00)'],['venue','Venue'],['address','Address'],['maps_url','Google Maps link'],['message','Party message'],['dress_code','Dress code'],['instructions','Special instructions'],['max_guests','Max attendees per invite']];
+ $('#ev').innerHTML=fld.map(([k,l])=>`<label>${l}<input data-k="${k}" value="${esc(ev[k])}"></label>`).join('')+`<label><input type="checkbox" id="ag" style="width:auto" ${ev.allow_guests?'checked':''}> Allow guests to bring others</label><button class="yes" id="se">Save event</button>`;
+ $('#se').onclick=async()=>{const u={allow_guests:$('#ag').checked};document.querySelectorAll('#ev [data-k]').forEach(i=>u[i.dataset.k]=i.dataset.k==='max_guests'?+i.value:i.value);const {error}=await sb.from('event').update(u).eq('id',1);toast(error?error.message:'Event saved')};
+ const ln=async()=>{const {data}=await sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);$('#nc').textContent=data.filter(n=>!n.read).length;
+  $('#nl2').innerHTML=data.map(n=>`<p class="stat" style="${n.read?'':'font-weight:700'}">${esc(n.guest_name)} — ${n.status.toUpperCase()}${n.status==='confirmed'?' ('+n.attendees+')':''}${n.message?': “'+esc(n.message)+'”':''} · ${esc(new Date(n.created_at).toLocaleString())}</p>`).join('')||'<p class="stat">No responses yet.</p>'};
+ $('#nb').onclick=async()=>{await sb.from('notifications').update({read:true}).eq('read',false);ln()};
+ await load();await ln();
+ sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'guests'},load).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},p=>{toast('New RSVP: '+p.new.guest_name+' — '+p.new.status);ln()}).subscribe();
+}
+function login(){app.innerHTML=`<div class="adm"><h2>Host sign in</h2><input id="e" type="email" placeholder="Email" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button class="yes" id="s">Sign in</button><div id="o"></div></div>`;
+ $('#s').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('#e').value,password:$('#p').value});error?$('#o').innerHTML='<div class="msg err">'+esc(error.message)+'</div>':admin()}}
+</script></body></html>
